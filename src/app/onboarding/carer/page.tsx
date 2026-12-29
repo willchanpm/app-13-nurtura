@@ -56,6 +56,10 @@ export default function CarerOnboardingPage() {
     if (step < 4) {
       setStep(step + 1);
     } else {
+      if (formData.availability.length) {
+        sessionStorage.setItem("nurtura.preferences", JSON.stringify(formData.availability));
+        sessionStorage.removeItem("nurtura.slots");
+      }
       setShowWelcome(true);
     }
   };
@@ -237,8 +241,7 @@ export default function CarerOnboardingPage() {
         <div className={styles.welcomeScreen}>
           <h1 className={styles.welcomeTitle}>Welcome, {formData.name}!</h1>
           <p className={styles.welcomeMessage}>
-            Your profile has been created. You can now start connecting with
-            families looking for care.
+            Your demo profile is ready. Explore fictional families and manage your availability.
           </p>
           <button
             onClick={() => router.push("/dashboard-carer")}

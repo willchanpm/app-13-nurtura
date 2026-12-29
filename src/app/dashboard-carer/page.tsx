@@ -78,7 +78,7 @@ const MOCK_REQUESTS: Request[] = [
   },
 ];
 
-const AVAILABILITY_SLOTS = [
+const WEEKDAY_SLOTS = [
   { id: "mon-am", day: "Monday", time: "Morning (8am-12pm)", available: true },
   {
     id: "mon-pm",
@@ -120,6 +120,26 @@ const AVAILABILITY_SLOTS = [
   { id: "fri-am", day: "Friday", time: "Morning (8am-12pm)", available: true },
   { id: "fri-pm", day: "Friday", time: "Afternoon (1pm-5pm)", available: true },
 ];
+
+const AVAILABILITY_SLOTS = [
+  ...WEEKDAY_SLOTS,
+  ...["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].flatMap((day, i) =>
+    (i < 5 ? ["Evening"] : ["Morning", "Afternoon", "Evening"]).map(time => ({
+      id: day + time, day, time, available: false
+    }))
+  )
+];
+
+function loadAvailability() {
+  const saved = sessionStorage.getItem("nurtura.slots");
+  if (saved) return JSON.parse(saved) as typeof AVAILABILITY_SLOTS;
+  const choices: string[] = JSON.parse(sessionStorage.getItem("nurtura.preferences") || "[]");
+  if (!choices.length) return AVAILABILITY_SLOTS;
+  return AVAILABILITY_SLOTS.map(slot => {
+    const group = ["Saturday", "Sunday"].includes(slot.day) ? "weekend" : "weekday";
+    return { ...slot, available: choices.includes(group + "-" + slot.time.split(" ")[0].toLowerCase() + "s") };
+  });
+}
 
 // Modal Component
 const Modal = ({
@@ -174,6 +194,17 @@ export default function CarerDashboardPage() {
   const [availability, setAvailability] = useState(AVAILABILITY_SLOTS);
   const [expandedRequest, setExpandedRequest] = useState<string | null>(null);
 
+  const [detail, setDetail] = useState("");
+  useEffect(() => {
+    setAvailability(loadAvailability());
+    const saved = sessionStorage.getItem("nurtura.clients");
+    if (saved) {
+      const { clients, requests } = JSON.parse(saved);
+      setActiveClients(clients);
+      setPendingRequests(requests);
+    }
+  }, []);
+
   // Modal states
   const [activeModal, setActiveModal] = useState<
     "clients" | "requests" | "availability" | null
@@ -189,6 +220,7 @@ export default function CarerDashboardPage() {
     requestId: string,
     action: "approve" | "reject"
   ) => {
+    let clients = activeClients;
     if (action === "approve") {
       // Add as client and remove from requests
       const approvedRequest = pendingRequests.find(
@@ -204,11 +236,14 @@ export default function CarerDashboardPage() {
           nextVisit: "Next Monday, 10:00 AM",
           address: "15 Oak Lane, Riverdale",
         };
-        setActiveClients([...activeClients, newClient]);
+        clients = [...clients, newClient];
+        setActiveClients(clients);
       }
     }
     // Remove from pending requests in both cases
-    setPendingRequests(pendingRequests.filter((req) => req.id !== requestId));
+    const requests = pendingRequests.filter(req => req.id !== requestId);
+    setPendingRequests(requests);
+    sessionStorage.setItem("nurtura.clients", JSON.stringify({ clients, requests }));
   };
 
   // Toggle availability slot
@@ -227,6 +262,8 @@ export default function CarerDashboardPage() {
 
   // Close modal handler
   const closeModal = () => {
+    setAvailability(loadAvailability());
+    setDetail("");
     setActiveModal(null);
     setExpandedRequest(null);
   };
@@ -269,13 +306,15 @@ export default function CarerDashboardPage() {
             </div>
 
             <div className={styles.clientActions}>
-              <button className={styles.actionButton}>View Care Plan</button>
+              <button className={styles.actionButton} onClick={() => setDetail("plan-" + client.id)}>View Care Plan</button>
               <button
-                className={`${styles.actionButton} ${styles.secondaryButton}`}
+                onClick={() => setDetail("contact-" + client.id)} className={`${styles.actionButton} ${styles.secondaryButton}`}
               >
                 Contact Family
               </button>
             </div>
+            {detail === "plan-" + client.id && <DemoPlan />}
+            {detail === "contact-" + client.id && <p>Demo family contact · {client.id}@example.invalid. Messaging is disabled.</p>}
           </div>
         ))
       )}
@@ -387,7 +426,10 @@ export default function CarerDashboardPage() {
         ))}
       </div>
 
-      <button className={`${styles.actionButton} ${styles.saveButton}`}>
+      <button className={`${styles.actionButton} ${styles.saveButton}`} onClick={() => {
+        sessionStorage.setItem("nurtura.slots", JSON.stringify(availability));
+        closeModal();
+      }}>
         Save Availability
       </button>
     </>

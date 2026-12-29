@@ -1,5 +1,6 @@
 "use client";
 
+import { addEntry } from "../../components/DemoPlan";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import styles from "./layout.module.css";
@@ -32,6 +33,10 @@ export default function OnboardingPage() {
     if (step < 4) {
       setStep(step + 1);
     } else {
+      if (formData.parentName.trim()) {
+        addEntry({ kind: "Family", title: formData.parentName,
+          detail: [formData.relationship, formData.parentAge, ...formData.careNeeds].filter(Boolean).join(" · ") });
+      }
       router.push("/dashboard");
     }
   };
@@ -134,7 +139,7 @@ export default function OnboardingPage() {
       case 4:
         return (
           <div className={styles.formGroup}>
-            <label className={styles.label}>Invite Others (Optional)</label>
+            <label className={styles.label}>Invite Others (Demo only, no email sent)</label>
             {formData.inviteEmails.map((email, index) => (
               <input
                 key={index}
