@@ -34,32 +34,30 @@ export default function CareProfileContent({
   ]);
   const [showConfirmation, setShowConfirmation] = useState(false);
 
-  // This effect could be used to fetch additional data after initial render
+  const storageKey = "nurtura.profile." + initialProfile.id;
   useEffect(() => {
-    // Example of client-side data augmentation if needed
-    const getAdditionalProfileData = async () => {
-      // In a real app, you might fetch additional data from an API here
-      // For demo, we'll just use the initial profile
-      console.log("Client component mounted with profile:", profile.name);
-    };
+    const saved = sessionStorage.getItem(storageKey);
+    if (saved) setProfile(JSON.parse(saved));
+  }, [storageKey]);
 
-    getAdditionalProfileData();
-  }, [profile.id, profile.name]); // Include profile.name in the dependency array
+  function save(changes: Partial<CareProfile>) {
+    const updated = { ...profile, ...changes };
+    sessionStorage.setItem(storageKey, JSON.stringify(updated));
+    setProfile(updated);
+  }
 
   const handleSaveAddress = () => {
-    setProfile((prev) => ({
-      ...prev,
+    save({
       address: editedAddress,
-    }));
+    });
     setIsEditingAddress(false);
     showSaveConfirmation();
   };
 
   const handleSavePreferences = () => {
-    setProfile((prev) => ({
-      ...prev,
+    save({
       preferences: editedPreferences.filter((pref) => pref.trim() !== ""),
-    }));
+    });
     setIsEditingPreferences(false);
     showSaveConfirmation();
   };

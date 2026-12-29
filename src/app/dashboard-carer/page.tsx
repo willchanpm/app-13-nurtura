@@ -1,4 +1,5 @@
 "use client";
+import DemoPlan from "../components/DemoPlan";
 
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -409,6 +410,7 @@ export default function CarerDashboardPage() {
           <LogoutIcon />
         </button>
       </header>
+      <DemoPlan />
 
       <div className={styles.welcomeCard}>
         <h2 className={styles.welcomeTitle}>Welcome to your dashboard!</h2>

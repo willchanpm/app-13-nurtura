@@ -1,4 +1,5 @@
 "use client";
+import DemoPlan, { addEntry } from "../components/DemoPlan";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -126,7 +127,7 @@ export default function Dashboard() {
     carer: string;
     notes: string;
   }) => {
-    console.log("New visit data:", visitData);
+    addEntry({ kind: "Visit", title: visitData.date + " " + visitData.time, detail: [visitData.carer, visitData.notes].filter(Boolean).join(" · ") });
     setConfirmationMessage("Visit scheduled successfully!");
     setShowConfirmation(true);
     setTimeout(() => setShowConfirmation(false), 3000);
@@ -137,7 +138,7 @@ export default function Dashboard() {
     dueDate: string;
     assignedTo: string;
   }) => {
-    console.log("New task data:", taskData);
+    addEntry({ kind: "Task", title: taskData.task, detail: taskData.dueDate + " · " + taskData.assignedTo });
     setConfirmationMessage("Task added successfully!");
     setShowConfirmation(true);
     setTimeout(() => setShowConfirmation(false), 3000);
@@ -148,7 +149,7 @@ export default function Dashboard() {
     age: string;
     relationship: string;
   }) => {
-    console.log("New family member data:", familyData);
+    addEntry({ kind: "Family", title: familyData.name, detail: familyData.relationship + " · " + familyData.age });
     setConfirmationMessage(
       `Family member ${familyData.name} (${familyData.relationship}) added successfully!`
     );
@@ -264,6 +265,7 @@ export default function Dashboard() {
         </div>
       </section>
 
+      <DemoPlan />
       <AddVisitModal
         isOpen={isAddVisitModalOpen}
         onClose={() => setIsAddVisitModalOpen(false)}

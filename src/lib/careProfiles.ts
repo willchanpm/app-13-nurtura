@@ -12,7 +12,7 @@ export const initialCareProfiles: Record<string, CareProfile> = {
   "margaret-wilson": {
     id: "margaret-wilson",
     name: "Margaret Wilson",
-    age: 75,
+    age: 78,
     address: "123 Maple Street, Riverside, CA 92501",
     preferences: [
       "Prefers to take medication with meals",
@@ -23,7 +23,7 @@ export const initialCareProfiles: Record<string, CareProfile> = {
   "robert-wilson": {
     id: "robert-wilson",
     name: "Robert Wilson",
-    age: 78,
+    age: 80,
     address: "456 Oak Avenue, Riverside, CA 92501",
     preferences: [
       "Diabetic diet - no sugar",
