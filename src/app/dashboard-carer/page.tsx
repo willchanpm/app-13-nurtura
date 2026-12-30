@@ -1,27 +1,10 @@
 "use client";
-import DemoPlan from "../components/DemoPlan";
+import shared from "../dashboard/page.module.css";
+import DemoPlan, {CareHeader} from "../components/DemoPlan";
 
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import styles from "./page.module.css";
-
-// Logout Icon SVG
-const LogoutIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={styles.logoutIcon}
-  >
-    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-    <polyline points="16 17 21 12 16 7"></polyline>
-    <line x1="21" y1="12" x2="9" y2="12"></line>
-  </svg>
-);
 
 // Mock data for demonstration
 const MOCK_CLIENTS = [
@@ -313,7 +296,7 @@ export default function CarerDashboardPage() {
                 Contact Family
               </button>
             </div>
-            {detail === "plan-" + client.id && <DemoPlan />}
+            {detail === "plan-" + client.id && <DemoPlan carer />}
             {detail === "contact-" + client.id && <p>Demo family contact · {client.id}@example.invalid. Messaging is disabled.</p>}
           </div>
         ))
@@ -437,31 +420,16 @@ export default function CarerDashboardPage() {
 
   return (
     <div className={styles.container}>
-      <header className={styles.header}>
-        <div className={styles.headerContent}>
-          <h1 className={styles.title}>Carer Dashboard</h1>
-          <p className={styles.subtitle}>
-            Manage your care services and clients
-          </p>
-        </div>
-        <button
-          className={styles.logoutButton}
-          onClick={handleLogout}
-          title="Logout"
-        >
-          <LogoutIcon />
-        </button>
-      </header>
-      <DemoPlan />
-
-      <div className={styles.welcomeCard}>
-        <h2 className={styles.welcomeTitle}>Welcome to your dashboard!</h2>
-        <p className={styles.welcomeText}>
-          Your profile is now live. Families can find and connect with you based
-          on your profile information and availability.
-        </p>
-      </div>
-
+      <CareHeader carer/>
+      <section className={shared.banner}>
+        <small>Carer dashboard</small>
+        <h1>Visit planner</h1>
+        <p>Check off tasks to update the family’s plan.</p>
+        <div><button onClick={()=>setActiveModal("availability")}>Availability</button>
+        <button onClick={handleLogout}>Exit demo</button></div>
+      </section>
+      <p className={shared.note}>Demo · Use fictional details. Updates stay in this tab.</p>
+      <DemoPlan carer />
       <div className={styles.cardsGrid}>
         <div
           className={`${styles.dashboardCard} ${styles.clickableCard}`}

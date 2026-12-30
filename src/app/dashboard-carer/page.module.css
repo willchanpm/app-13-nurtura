@@ -510,3 +510,6 @@
         opacity: 1;
     }
 }
+.container {width:92%;max-width:1180px;padding:0 0 40px;margin:auto;background:transparent;gap:0;color:#183f39}
+.cardsGrid {margin:24px 0}
+.dashboardCard {border:1px solid #dde7df;box-shadow:none;border-radius:20px}
