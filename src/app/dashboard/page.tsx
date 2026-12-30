@@ -16,15 +16,15 @@ export default function Dashboard() {
         <small>Family dashboard</small>
         <h1>Care, together.</h1>
         <p>Plan visits and share tasks with your carers.</p>
-        <div>
-          <button onClick={() => open("visit")}>Add Visit</button>
-          <button onClick={() => open("task")}>Add Task</button>
-        </div>
       </section>
       <p className={styles.note}>
-        Demo · Use fictional details. Switch roles above to see changes in this
-        tab. <Link href="/choose-role">Get Started</Link>
+        <span>Demo · Use fictional details only.</span>{" "}
+        <Link href="/choose-role">Get Started</Link>
       </p>
+      <div className={styles.actions}>
+        <button onClick={() => open("visit")}>Add Visit</button>
+        <button onClick={() => open("task")}>Add Task</button>
+      </div>
       <div className={styles.columns}>
         <DemoPlan />
         <aside className={styles.people}>

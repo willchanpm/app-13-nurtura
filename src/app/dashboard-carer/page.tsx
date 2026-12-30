@@ -1,4 +1,5 @@
 "use client";
+import FormSheet from "../components/FormSheet";
 import shared from "../dashboard/page.module.css";
 import DemoPlan, {CareHeader} from "../components/DemoPlan";
 
@@ -136,37 +137,10 @@ const Modal = ({
   title: string;
   children: React.ReactNode;
 }) => {
-  useEffect(() => {
-    // Prevent scrolling on the body when modal is open
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
-
-    return () => {
-      document.body.style.overflow = "unset";
-    };
-  }, [isOpen]);
-
   if (!isOpen) return null;
-
-  return (
-    <div className={styles.modalOverlay} onClick={onClose}>
-      <div
-        className={styles.modalContent}
-        onClick={(e) => e.stopPropagation()} // Prevent clicks from closing the modal
-      >
-        <div className={styles.modalHeader}>
-          <h2 className={styles.modalTitle}>{title}</h2>
-          <button className={styles.closeButton} onClick={onClose}>
-            ×
-          </button>
-        </div>
-        <div className={styles.modalBody}>{children}</div>
-      </div>
-    </div>
-  );
+  return <FormSheet title={title} onClose={onClose}>
+    <div className={styles.modalBody}>{children}</div>
+  </FormSheet>;
 };
 
 export default function CarerDashboardPage() {
@@ -393,19 +367,19 @@ export default function CarerDashboardPage() {
 
       <div className={styles.availabilityGrid}>
         {availability.map((slot) => (
-          <div
+          <button aria-pressed={slot.available}
             key={slot.id}
             className={`${styles.availabilitySlot} ${
               slot.available ? styles.available : styles.unavailable
             }`}
             onClick={() => toggleAvailability(slot.id)}
           >
-            <div className={styles.slotDay}>{slot.day}</div>
-            <div className={styles.slotTime}>{slot.time}</div>
-            <div className={styles.slotStatus}>
+            <span className={styles.slotDay}>{slot.day}</span>
+            <span className={styles.slotTime}>{slot.time}</span>
+            <span className={styles.slotStatus}>
               {slot.available ? "Available" : "Unavailable"}
-            </div>
-          </div>
+            </span>
+          </button>
         ))}
       </div>
 
@@ -425,40 +399,39 @@ export default function CarerDashboardPage() {
         <small>Carer dashboard</small>
         <h1>Visit planner</h1>
         <p>Check off tasks to update the family’s plan.</p>
-        <div><button onClick={()=>setActiveModal("availability")}>Availability</button>
+        </section><div className={shared.tools}><button onClick={()=>setActiveModal("availability")}>Availability</button>
         <button onClick={handleLogout}>Exit demo</button></div>
-      </section>
       <p className={shared.note}>Demo · Use fictional details. Updates stay in this tab.</p>
       <DemoPlan carer />
       <div className={styles.cardsGrid}>
-        <div
+        <button
           className={`${styles.dashboardCard} ${styles.clickableCard}`}
           onClick={() => setActiveModal("clients")}
         >
-          <h3 className={styles.cardTitle}>Active Clients</h3>
-          <div className={styles.statNumber}>{activeClients.length}</div>
-          <div className={styles.statLabel}>Current clients</div>
-        </div>
+          <span className={styles.cardTitle}>Active Clients</span>
+          <span className={styles.statNumber}>{activeClients.length}</span>
+          <span className={styles.statLabel}>Current clients</span>
+        </button>
 
-        <div
+        <button
           className={`${styles.dashboardCard} ${styles.clickableCard}`}
           onClick={() => setActiveModal("requests")}
         >
-          <h3 className={styles.cardTitle}>Pending Requests</h3>
-          <div className={styles.statNumber}>{pendingRequests.length}</div>
-          <div className={styles.statLabel}>Families interested</div>
-        </div>
+          <span className={styles.cardTitle}>Pending Requests</span>
+          <span className={styles.statNumber}>{pendingRequests.length}</span>
+          <span className={styles.statLabel}>Families interested</span>
+        </button>
 
-        <div
+        <button
           className={`${styles.dashboardCard} ${styles.clickableCard}`}
           onClick={() => setActiveModal("availability")}
         >
-          <h3 className={styles.cardTitle}>Your Availability</h3>
-          <div className={styles.statNumber}>
+          <span className={styles.cardTitle}>Your Availability</span>
+          <span className={styles.statNumber}>
             {availability.filter((slot) => slot.available).length}
-          </div>
-          <div className={styles.statLabel}>Time slots available</div>
-        </div>
+          </span>
+          <span className={styles.statLabel}>Time slots available</span>
+        </button>
       </div>
 
       {/* Modals */}

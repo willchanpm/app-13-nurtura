@@ -85,10 +85,14 @@ export default function DemoPlan({ carer = false }: { carer?: boolean }) {
   }, []);
   const tasks = entries
     .filter((e) => e.kind !== "Family")
-    .sort((a, b) =>
-      ((a.date || "") + " " + (a.time || "")).localeCompare(
-        (b.date || "") + " " + (b.time || ""),
-      ),
+    .sort(
+      (a, b) =>
+        Number(!!a.done) - Number(!!b.done) ||
+        Number(a.kind !== "Task") - Number(b.kind !== "Task") ||
+        Number(!a.date) - Number(!b.date) ||
+        ((a.date || "") + " " + (a.time || "")).localeCompare(
+          (b.date || "") + " " + (b.time || ""),
+        ),
     );
   const people = entries.filter((e) => e.kind === "Family");
   const [remove, ask] = useState("");
@@ -156,7 +160,9 @@ export default function DemoPlan({ carer = false }: { carer?: boolean }) {
                   )
                 }
               />
-              {entry.done ? "Done by " + (entry.by || "team") : "Mark done"}
+              <span>
+                {entry.done ? "Done by " + (entry.by || "team") : "Mark done"}
+              </span>
             </label>
           )}
         </div>

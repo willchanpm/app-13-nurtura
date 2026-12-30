@@ -1,121 +1,117 @@
-.modalOverlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: rgba(0, 0, 0, 0.5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1000;
-}
-
 .modal {
-    background: white;
-    border-radius: 12px;
-    width: 90%;
-    max-width: 500px;
-    max-height: 90vh;
-    overflow-y: auto;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  position: fixed;
+  inset: auto 0 0;
+  margin: auto;
+  width: 100%;
+  max-width: 510px;
+  max-height: 94dvh;
+  border: 0;
+  border-radius: 24px 24px 0 0;
+  background: white;
+  color: #183f39;
+  overscroll-behavior: contain;
 }
-
-.modalHeader {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.5rem 1.5rem 0.5rem;
-    border-bottom: 1px solid #eee;
+.modal::backdrop {
+  background: #102e2977;
 }
-
-.modalTitle {
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin: 0;
-}
-
-.closeButton {
-    background: none;
-    border: none;
-    font-size: 1.5rem;
-    cursor: pointer;
-    color: #666;
-}
-
-.modalForm {
-    padding: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-}
-
-.formGroup {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-}
-
-.label {
-    font-weight: 500;
-    color: var(--text-primary);
-}
-
-.input {
-    padding: 0.75rem;
-    border-radius: 8px;
-    border: 1px solid #ddd;
-    font-size: 1rem;
-}
-
-.textarea {
-    composes: input;
-    min-height: 100px;
-    resize: vertical;
-}
-
-.select {
-    composes: input;
-    appearance: none;
-    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-    background-repeat: no-repeat;
-    background-position: right 1rem center;
-    background-size: 1em;
-}
-
+.modalHeader,
 .modalFooter {
-    display: flex;
-    justify-content: flex-end;
-    gap: 1rem;
-    margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  padding: 10px 5%;
+  gap: 10px;
 }
-
-.cancelButton {
-    padding: 0.75rem 1.5rem;
-    border-radius: 8px;
-    border: 1px solid #ddd;
-    background: white;
-    font-weight: 600;
-    cursor: pointer;
+.modalHeader h2 {
+  font:
+    500 25px Georgia,
+    serif;
+  letter-spacing: -0.03em;
 }
-
+.modalHeader button {
+  font-size: 26px;
+  width: 44px;
+  height: 44px;
+  background: #edf5ef;
+  border: none;
+  border-radius: 50%;
+  color: inherit;
+  cursor: pointer;
+}
+.modalForm {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 10px;
+  padding: 0 5%;
+}
+.formGroup,
+.modalFooter {
+  grid-column: 1/-1;
+}
+.formGroup:has(input:is([type="date"], [type="time"])):is(
+    :first-child,
+    :has(input[type="time"])
+  ) {
+  grid-column: auto;
+}
+.label {
+  display: block;
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+.input,
+.textarea,
+.select {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  min-height: 46px;
+  padding: 9px;
+  border-radius: 10px;
+  border: 1px solid #96b5ab;
+  font: inherit;
+  font-size: 16px;
+  background: #fff;
+  color: inherit;
+  scroll-margin-bottom: 95px;
+}
+.textarea {
+  resize: vertical;
+  min-height: 72px;
+}
+.modalFooter {
+  position: sticky;
+  bottom: 0;
+  padding: 10px 0 calc(16px + env(safe-area-inset-bottom));
+  border-top: 1px solid #dde7df;
+}
+.cancelButton,
 .submitButton {
-    padding: 0.75rem 1.5rem;
-    border-radius: 8px;
-    border: none;
-    background: #105e52;
-    color: white;
-    font-weight: 600;
-    cursor: pointer;
+  font-size: 16px;
+  min-height: 48px;
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: 28px;
+  padding: 8px 14px;
+  border: 1px solid #105e52;
+  background: white;
+  color: #105e52;
 }
-
-.submitButton:hover {
-    background: #12463e;
+.submitButton {
+  flex: 1;
+  background: #105e52;
+  color: white;
 }
-
-@media (min-width: 640px) {
-    .modal {
-        width: 80%;
-    }
+@media (min-width: 540px) {
+  .modal {
+    inset: 0;
+    border-radius: 24px;
+  }
+}
+@media (max-height: 370px) {
+  .modalFooter {
+    position: static;
+  }
 }
