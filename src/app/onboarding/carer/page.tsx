@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import styles from "./layout.module.css";
 
 const QUALIFICATIONS = [
@@ -57,7 +58,10 @@ export default function CarerOnboardingPage() {
       setStep(step + 1);
     } else {
       if (formData.availability.length) {
-        sessionStorage.setItem("nurtura.preferences", JSON.stringify(formData.availability));
+        sessionStorage.setItem(
+          "nurtura.preferences",
+          JSON.stringify(formData.availability),
+        );
         sessionStorage.removeItem("nurtura.slots");
       }
       setShowWelcome(true);
@@ -112,9 +116,9 @@ export default function CarerOnboardingPage() {
                   type="file"
                   accept="image/*"
                   onChange={handlePhotoUpload}
-                  style={{ display: "none" }}
+                  className={styles.photoInput}
                 />
-                <span>Click to upload a photo</span>
+                <span>Choose a photo</span>
               </label>
             </div>
 
@@ -176,7 +180,9 @@ export default function CarerOnboardingPage() {
             <label className={styles.label}>Weekly Availability</label>
             <div className={styles.availabilityGrid}>
               {AVAILABILITY_SLOTS.map((slot) => (
-                <div
+                <button
+                  type="button"
+                  aria-pressed={formData.availability.includes(slot.id)}
                   key={slot.id}
                   className={`${styles.availabilityCard} ${
                     formData.availability.includes(slot.id)
@@ -191,7 +197,7 @@ export default function CarerOnboardingPage() {
                   }}
                 >
                   {slot.label}
-                </div>
+                </button>
               ))}
             </div>
           </div>
@@ -212,7 +218,7 @@ export default function CarerOnboardingPage() {
                     const updatedCaps = e.target.checked
                       ? [...formData.capabilities, capability.id]
                       : formData.capabilities.filter(
-                          (id) => id !== capability.id
+                          (id) => id !== capability.id,
                         );
                     updateFormData("capabilities", updatedCaps);
                   }}
@@ -241,7 +247,8 @@ export default function CarerOnboardingPage() {
         <div className={styles.welcomeScreen}>
           <h1 className={styles.welcomeTitle}>Welcome, {formData.name}!</h1>
           <p className={styles.welcomeMessage}>
-            Your demo profile is ready. Explore fictional families and manage your availability.
+            Your demo profile is ready. Explore fictional families and manage
+            your availability.
           </p>
           <button
             onClick={() => router.push("/dashboard-carer")}
@@ -257,6 +264,10 @@ export default function CarerOnboardingPage() {
   return (
     <div className={styles.container}>
       <header className={styles.header}>
+        <div className={styles.stepInfo}>
+          <Link href="/choose-role">← Nurtura</Link>
+          <span>Carer · {step} of 4</span>
+        </div>
         <h1 className={styles.title}>{stepTitles[step - 1]}</h1>
         <div className={styles.progress}>
           {[1, 2, 3, 4].map((dot) => (

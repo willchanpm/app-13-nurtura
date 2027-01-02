@@ -3,6 +3,7 @@
 import { addEntry } from "../../components/DemoPlan";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import styles from "./layout.module.css";
 
 const CARE_NEEDS = [
@@ -34,8 +35,17 @@ export default function OnboardingPage() {
       setStep(step + 1);
     } else {
       if (formData.parentName.trim()) {
-        addEntry({ kind: "Family", title: formData.parentName,
-          detail: [formData.relationship, formData.parentAge, ...formData.careNeeds].filter(Boolean).join(" · ") });
+        addEntry({
+          kind: "Family",
+          title: formData.parentName,
+          detail: [
+            formData.relationship,
+            formData.parentAge,
+            ...formData.careNeeds,
+          ]
+            .filter(Boolean)
+            .join(" · "),
+        });
       }
       router.push("/dashboard");
     }
@@ -139,7 +149,9 @@ export default function OnboardingPage() {
       case 4:
         return (
           <div className={styles.formGroup}>
-            <label className={styles.label}>Invite Others (Demo only, no email sent)</label>
+            <label className={styles.label}>
+              Invite Others (Demo only, no email sent)
+            </label>
             {formData.inviteEmails.map((email, index) => (
               <input
                 key={index}
@@ -175,6 +187,10 @@ export default function OnboardingPage() {
   return (
     <div className={styles.container}>
       <header className={styles.header}>
+        <div className={styles.stepInfo}>
+          <Link href="/choose-role">← Nurtura</Link>
+          <span>Family · {step} of 4</span>
+        </div>
         <h1 className={styles.title}>{stepTitles[step - 1]}</h1>
         <div className={styles.progress}>
           {[1, 2, 3, 4].map((dot) => (

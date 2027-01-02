@@ -19,8 +19,11 @@ export default function ChooseRole() {
 
       <div className={styles.content}>
         <header className={styles.header}>
+          <Link href="/login">← Nurtura demo</Link>
           <h1 className={styles.title}>Who are you here as?</h1>
-          <p className={styles.subtitle}>Choose your role to get started</p>
+          <p className={styles.subtitle}>
+            Use fictional details for this demo.
+          </p>
         </header>
 
         <main className={styles.main}>

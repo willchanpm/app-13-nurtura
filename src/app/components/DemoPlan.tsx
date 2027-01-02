@@ -71,7 +71,7 @@ export function CareHeader({ carer = false }: { carer?: boolean }) {
           Carer
         </Link>
       </nav>
-      <Link href="/login">Log in</Link>
+      <Link href="/login">Demo</Link>
     </header>
   );
 }
